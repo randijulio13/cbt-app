@@ -1,5 +1,11 @@
 import { DataSource } from "typeorm";
 import { User } from "./entities/User";
+import { Exam } from "./entities/Exam";
+import { Question } from "./entities/Question";
+import { Option } from "./entities/Option";
+import { ExamSession } from "./entities/ExamSession";
+import { ExamLog } from "./entities/ExamLog";
+import { ExamResponse } from "./entities/ExamResponse";
 import dotenv from "dotenv";
 
 dotenv.config();
@@ -13,7 +19,7 @@ export const AppDataSource = new DataSource({
   database: process.env.DB_NAME || "cbt_db",
   synchronize: true, // Use false in production
   logging: false,
-  entities: [User],
+  entities: [User, Exam, Question, Option, ExamSession, ExamLog, ExamResponse],
   subscribers: [],
   migrations: [],
 });

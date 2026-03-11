@@ -1,66 +1,29 @@
-import { useState } from 'react'
-import { AuthResponse } from '@cbt/shared'
-import axios from 'axios'
-import { Routes, Route, Link } from 'react-router-dom'
-
-function Home() {
-  return (
-    <div className="text-center">
-      <h1 className="text-4xl font-bold mb-8">Home Page</h1>
-      <p className="mb-4">Welcome to the CBT App Stack.</p>
-      <Link to="/login" className="text-primary hover:underline">Go to Login</Link>
-    </div>
-  )
-}
-
-function Login() {
-  const [auth, setAuth] = useState<AuthResponse | null>(null)
-
-  const handleLogin = async () => {
-    try {
-      const res = await axios.post<AuthResponse>('http://localhost:3001/login', {
-        username: 'admin',
-        password: 'admin'
-      })
-      setAuth(res.data)
-    } catch (err) {
-      console.error(err)
-      alert('Login failed')
-    }
-  }
-
-  return (
-    <div className="flex flex-col items-center">
-      <h1 className="text-4xl font-bold mb-8">Login Page</h1>
-      {!auth ? (
-        <button 
-          onClick={handleLogin}
-          className="bg-primary text-primary-foreground px-6 py-2 rounded-md hover:opacity-90 transition-opacity"
-        >
-          Check API Connectivity (Login as Admin)
-        </button>
-      ) : (
-        <div className="text-center">
-          <p className="text-xl text-green-600 mb-4">Auth Successful!</p>
-          <pre className="bg-muted p-4 rounded-md text-left">
-            {JSON.stringify(auth, null, 2)}
-          </pre>
-        </div>
-      )}
-      <Link to="/" className="mt-4 text-primary hover:underline">Back to Home</Link>
-    </div>
-  )
-}
+import { Routes, Route } from 'react-router-dom'
+import { Home } from './pages/home'
+import { Login } from './pages/login'
+import { TokenEntry } from './pages/token-entry'
+import { ExamOverview } from './pages/exam-overview'
+import { ExamInterface } from './pages/exam-interface'
+import { AdminDashboard } from './pages/admin/dashboard'
+import { EditExam } from './pages/admin/edit-exam'
+import { ProtectedRoute } from './components/ProtectedRoute'
 
 function App() {
   return (
-    <div className="min-h-screen bg-background flex flex-col items-center justify-center p-4">
+    <div className="min-h-screen bg-background text-foreground flex flex-col items-center justify-center p-6 selection:bg-primary selection:text-primary-foreground">
       <Routes>
-        <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
+        
+        <Route path="/" element={<ProtectedRoute><Home /></ProtectedRoute>} />
+        <Route path="/exam/join" element={<ProtectedRoute><TokenEntry /></ProtectedRoute>} />
+        <Route path="/exam/:examId/overview" element={<ProtectedRoute><ExamOverview /></ProtectedRoute>} />
+        <Route path="/exam/:examId" element={<ProtectedRoute><ExamInterface /></ProtectedRoute>} />
+        <Route path="/admin" element={<ProtectedRoute><AdminDashboard /></ProtectedRoute>} />
+        <Route path="/admin/exams/:id" element={<ProtectedRoute><EditExam /></ProtectedRoute>} />
       </Routes>
     </div>
   )
 }
 
 export default App
+
