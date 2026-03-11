@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CBT Student Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1a227f",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#121320",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-link {
+            background-color: #1a227f;
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col">
+<div class="p-6 flex items-center gap-3">
+<div class="bg-primary text-white p-2 rounded-lg">
+<span class="material-symbols-outlined">quiz</span>
+</div>
+<h1 class="text-primary dark:text-white font-bold text-lg leading-tight">CBT Portal</h1>
+</div>
+<nav class="flex-1 px-4 py-4 space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg active-link transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-medium text-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">play_circle</span>
+<span class="font-medium text-sm">Join Exam</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-medium text-sm">History Exam</span>
+</a>
+</nav>
+<div class="p-4 border-t border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-3 p-2">
+<div class="size-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">account_circle</span>
+</div>
+<div class="overflow-hidden">
+<p class="text-sm font-semibold truncate">Alex Johnson</p>
+<p class="text-xs text-slate-500 truncate">ID: STU-88291</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col overflow-hidden">
+<!-- Topbar -->
+<header class="h-16 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between px-8">
+<div class="flex-1 max-w-md">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-lg py-2 pl-10 pr-4 text-sm focus:ring-2 focus:ring-primary/20" placeholder="Search exams or subjects..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="relative p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white dark:border-slate-900"></span>
+</button>
+<div class="h-8 w-px bg-slate-200 dark:border-slate-800"></div>
+<div class="flex items-center gap-3 cursor-pointer group">
+<span class="text-sm font-medium text-slate-700 dark:text-slate-300 group-hover:text-primary">Alex Johnson</span>
+<div class="size-8 rounded-full bg-slate-200 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Close up portrait of a young student smiling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1IhHLgjYzEqb30Xlxjb0yPWpP2QdadMWRcZi14ApjX7FVNDT6hLFgSaBATGbTfaOjZ2uuNdq3Ms2TOHvLNazYl4ZMnypSfjT9Nxwk6QjqFQ2hX0h-dhnC_mOSEBmTkBjscfoHA5BRjrAIF_Ap086WboG659ep_-0lf3cLngTpaRbHnPUFqIBNYw7TwUMZpNcUHGmiwCPAbWu6ICR8qbWx5-v0tx5DE-Qp1pCJMjLXkm2e-Q698CrXkO2Re3ARiwWAV0chx6pOmhzO"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Dashboard Content -->
+<main class="flex-1 overflow-y-auto p-8 space-y-8">
+<!-- Welcome Section -->
+<section>
+<h2 class="text-3xl font-black text-slate-900 dark:text-white tracking-tight">Welcome back, Alex!</h2>
+<p class="text-slate-500 dark:text-slate-400 mt-1">Ready to conquer your next challenge? Your progress is looking great this semester.</p>
+</section>
+<!-- Stats Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<span class="text-slate-500 text-sm font-medium uppercase tracking-wider">Upcoming Exams</span>
+<span class="material-symbols-outlined text-primary">event</span>
+</div>
+<p class="text-4xl font-bold text-slate-900 dark:text-white">02</p>
+<div class="mt-2 text-xs text-green-600 font-medium bg-green-50 dark:bg-green-900/20 px-2 py-1 rounded inline-block">Next one in 2 days</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<span class="text-slate-500 text-sm font-medium uppercase tracking-wider">Completed</span>
+<span class="material-symbols-outlined text-primary">check_circle</span>
+</div>
+<p class="text-4xl font-bold text-slate-900 dark:text-white">15</p>
+<div class="mt-2 text-xs text-blue-600 font-medium bg-blue-50 dark:bg-blue-900/20 px-2 py-1 rounded inline-block">82% Overall progress</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<span class="text-slate-500 text-sm font-medium uppercase tracking-wider">Average Score</span>
+<span class="material-symbols-outlined text-primary">analytics</span>
+</div>
+<p class="text-4xl font-bold text-slate-900 dark:text-white">88%</p>
+<div class="mt-2 text-xs text-slate-600 font-medium bg-slate-50 dark:bg-slate-800 px-2 py-1 rounded inline-block">+5% from last month</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Upcoming Exam Card -->
+<div class="lg:col-span-2 space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="text-lg font-bold">Next Scheduled Exam</h3>
+<a class="text-sm text-primary font-medium hover:underline" href="#">View all schedule</a>
+</div>
+<div class="relative overflow-hidden bg-primary rounded-2xl p-8 text-white">
+<div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-20 -mt-20 blur-3xl"></div>
+<div class="relative z-10">
+<span class="bg-white/20 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-widest">Physics 201</span>
+<h4 class="text-3xl font-bold mt-4">Advanced Thermodynamics</h4>
+<div class="flex flex-wrap gap-6 mt-6">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-white/70">calendar_today</span>
+<span class="text-sm">October 24, 2023</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-white/70">schedule</span>
+<span class="text-sm">10:00 AM - 12:00 PM</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-white/70">location_on</span>
+<span class="text-sm">Main Lab 04</span>
+</div>
+</div>
+<div class="mt-8 flex gap-3">
+<button class="bg-white text-primary px-8 py-3 rounded-lg font-bold hover:bg-slate-100 transition-colors">Prepare Now</button>
+<button class="bg-white/20 text-white px-8 py-3 rounded-lg font-bold hover:bg-white/30 transition-colors">View Materials</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Performance -->
+<div class="space-y-4">
+<h3 class="text-lg font-bold">Recent Results</h3>
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 divide-y divide-slate-100 dark:divide-slate-800 shadow-sm">
+<div class="p-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-lg bg-green-50 dark:bg-green-900/20 text-green-600 flex items-center justify-center font-bold">A</div>
+<div>
+<p class="text-sm font-semibold">Chemistry Lab</p>
+<p class="text-xs text-slate-500">2 days ago</p>
+</div>
+</div>
+<span class="text-sm font-bold">92/100</span>
+</div>
+<div class="p-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-lg bg-blue-50 dark:bg-blue-900/20 text-blue-600 flex items-center justify-center font-bold">B+</div>
+<div>
+<p class="text-sm font-semibold">Mathematics III</p>
+<p class="text-xs text-slate-500">1 week ago</p>
+</div>
+</div>
+<span class="text-sm font-bold">85/100</span>
+</div>
+<div class="p-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-lg bg-green-50 dark:bg-green-900/20 text-green-600 flex items-center justify-center font-bold">A-</div>
+<div>
+<p class="text-sm font-semibold">Intro to Python</p>
+<p class="text-xs text-slate-500">2 weeks ago</p>
+</div>
+</div>
+<span class="text-sm font-bold">89/100</span>
+</div>
+<div class="p-4 text-center">
+<button class="text-primary text-sm font-bold hover:underline">Download Report</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Subjects Progress (Additional Component for modern feel) -->
+<section class="space-y-4">
+<h3 class="text-lg font-bold">Learning Path Progress</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex justify-between text-xs font-medium mb-2">
+<span>Mathematics</span>
+<span class="text-primary">75%</span>
+</div>
+<div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 75%"></div>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex justify-between text-xs font-medium mb-2">
+<span>Computer Science</span>
+<span class="text-primary">42%</span>
+</div>
+<div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 42%"></div>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex justify-between text-xs font-medium mb-2">
+<span>Physics</span>
+<span class="text-primary">90%</span>
+</div>
+<div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 90%"></div>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex justify-between text-xs font-medium mb-2">
+<span>Literature</span>
+<span class="text-primary">60%</span>
+</div>
+<div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 60%"></div>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+</div>
+</body></html>

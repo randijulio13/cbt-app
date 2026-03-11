@@ -10,7 +10,7 @@ import { ProtectedRoute } from './components/ProtectedRoute'
 
 function App() {
   return (
-    <div className="min-h-screen bg-background text-foreground flex flex-col items-center justify-center p-6 selection:bg-primary selection:text-primary-foreground">
+    <div className="min-h-screen bg-background text-foreground selection:bg-primary selection:text-primary-foreground">
       <Routes>
         <Route path="/login" element={<Login />} />
         
