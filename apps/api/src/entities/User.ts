@@ -13,4 +13,7 @@ export class User {
 
   @Column({ type: "varchar", default: "user" })
   role!: "admin" | "user";
+  
+  @Column({ type: "text", nullable: true })
+  currentToken?: string;
 }

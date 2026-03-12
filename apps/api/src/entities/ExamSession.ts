@@ -21,11 +21,14 @@ export class ExamSession {
   @Column({ type: "timestamp" })
   endTime!: Date;
 
-  @Column("simple-array")
-  shuffledQuestions!: string[];
+  @Column({ type: "int" })
+  seed!: number;
 
-  @Column("simple-json")
-  shuffledOptions!: { [questionId: string]: string[] };
+  @Column("simple-array", { nullable: true })
+  shuffledQuestions?: string[];
+
+  @Column("simple-json", { nullable: true })
+  shuffledOptions?: { [questionId: string]: string[] };
 
   @Column({ type: "varchar", default: "in_progress" })
   status!: "in_progress" | "completed" | "timed_out";

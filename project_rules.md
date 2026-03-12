@@ -36,6 +36,10 @@
 ### 3. State Management
 - **Minimal State**: Keep component state as local as possible. Move to global state (Zustand/Redux) only when data needs to be shared across disparate parts of the application.
 
+### 4. API Interaction
+- **Axios Standard**: Use the standardized `api` instance from `@/lib/axios` for all network requests to the backend.
+- **Fetch Prohibition**: The use of global `fetch` for internal backend interaction is **strictly prohibited**. Interceptors are designed to handle tokens and common errors automatically.
+
 ## Professional Best Practices
 
 ### 1. Naming Conventions

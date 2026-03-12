@@ -11,6 +11,7 @@ import {
   ShieldCheck,
   ChevronRight,
 } from "lucide-react";
+import { GlobalAlertDialog } from "./GlobalAlertDialog";
 
 interface DashboardLayoutProps {
   children: ReactNode;
@@ -45,7 +46,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
   const navItems = [
     { label: "Dashboard", path: "/", icon: LayoutDashboard },
     { label: "Join Exam", path: "/exam/join", icon: PlayCircle },
-    { label: "Exam History", path: "#", icon: History },
+    { label: "Exam History", path: "/history", icon: History },
   ];
 
   return (
@@ -160,10 +161,10 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
         </div>
       </aside>
 
-      {/* Main Content Area */}
       <main className="flex-1 overflow-y-auto bg-background p-6 lg:p-10">
-        <div className="max-w-7xl mx-auto h-full">{children}</div>
+        <div className="max-w-7xl mx-auto">{children}</div>
       </main>
+      <GlobalAlertDialog />
     </div>
   );
 }

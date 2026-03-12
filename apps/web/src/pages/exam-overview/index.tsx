@@ -7,7 +7,7 @@ import {
   Layers,
   HelpCircle,
   ShieldAlert,
-  Info
+  Info,
 } from "lucide-react";
 import { api } from "../../lib/axios";
 import { DashboardLayout } from "../../components/DashboardLayout";
@@ -47,13 +47,13 @@ export function ExamOverview() {
 
   return (
     <DashboardLayout>
-      <PageHeader 
+      <PageHeader
         title="Exam Ready?"
         subtitle="Please review the following information and rules carefully before you begin your examination session."
         breadcrumbs={[
-          { label: 'Home', href: '/' },
-          { label: 'Join Exam', href: '/exam/join' },
-          { label: 'Overview' }
+          { label: "Home", href: "/" },
+          { label: "Join Exam", href: "/exam/join" },
+          { label: "Overview" },
         ]}
       />
 
@@ -64,24 +64,36 @@ export function ExamOverview() {
             <div className="size-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-4 group-hover:scale-110 transition-transform">
               <Layers className="w-6 h-6" />
             </div>
-            <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">Subject</p>
-            <h3 className="text-lg font-bold text-foreground mt-1 truncate">{exam?.title}</h3>
+            <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">
+              Subject
+            </p>
+            <h3 className="text-lg font-bold text-foreground mt-1 truncate">
+              {exam?.title}
+            </h3>
           </div>
-          
+
           <div className="bg-card p-6 rounded-2xl border border-border shadow-md group hover:border-primary/50 transition-all">
             <div className="size-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-4 group-hover:scale-110 transition-transform">
               <Clock className="w-6 h-6" />
             </div>
-            <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">Duration</p>
-            <h3 className="text-lg font-bold text-foreground mt-1">{exam?.durationMinutes} Minutes</h3>
+            <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">
+              Duration
+            </p>
+            <h3 className="text-lg font-bold text-foreground mt-1">
+              {exam?.durationMinutes} Minutes
+            </h3>
           </div>
 
           <div className="bg-card p-6 rounded-2xl border border-border shadow-md group hover:border-primary/50 transition-all">
             <div className="size-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-4 group-hover:scale-110 transition-transform">
               <HelpCircle className="w-6 h-6" />
             </div>
-            <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">Total Questions</p>
-            <h3 className="text-lg font-bold text-foreground mt-1">{totalQuestions} Questions</h3>
+            <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">
+              Total Questions
+            </p>
+            <h3 className="text-lg font-bold text-foreground mt-1">
+              {totalQuestions} Questions
+            </h3>
           </div>
         </div>
 
@@ -91,53 +103,76 @@ export function ExamOverview() {
             <div className="p-3 bg-amber-500/10 rounded-xl text-amber-500">
               <ShieldAlert className="w-7 h-7" />
             </div>
-            <h2 className="text-2xl font-black tracking-tight text-foreground">Examination Rules & Instructions</h2>
+            <h2 className="text-2xl font-black tracking-tight text-foreground">
+              Examination Rules & Instructions
+            </h2>
           </div>
-          
+
           <div className="p-10 space-y-8">
-             <div className="flex gap-6">
-                <div className="flex-shrink-0 size-10 rounded-2xl bg-muted flex items-center justify-center text-sm font-black text-primary border border-primary/20">1</div>
-                <p className="text-muted-foreground font-medium pt-1.5 leading-relaxed">
-                  Once you click <span className="text-foreground font-black italic underline decoration-primary/30 underline-offset-4">"Start Examination Now"</span>, the timer will begin and cannot be paused or stopped under any circumstances.
-                </p>
-             </div>
-             
-             <div className="flex gap-6">
-                <div className="flex-shrink-0 size-10 rounded-2xl bg-muted flex items-center justify-center text-sm font-black text-primary border border-primary/20">2</div>
-                <p className="text-muted-foreground font-medium pt-1.5 leading-relaxed">
-                  Switching tabs, minimizing the browser window, or attempting to use external resources will be recorded by AI proctoring and may lead to immediate disqualification.
-                </p>
-             </div>
+            <div className="flex gap-6">
+              <div className="flex-shrink-0 size-10 rounded-2xl bg-muted flex items-center justify-center text-sm font-black text-primary border border-primary/20">
+                1
+              </div>
+              <p className="text-muted-foreground font-medium pt-1.5 leading-relaxed">
+                Once you click{" "}
+                <span className="text-foreground font-black italic underline decoration-primary/30 underline-offset-4">
+                  "Start Examination Now"
+                </span>
+                , the timer will begin and cannot be paused or stopped under any
+                circumstances.
+              </p>
+            </div>
 
-             <div className="flex gap-6">
-                <div className="flex-shrink-0 size-10 rounded-2xl bg-muted flex items-center justify-center text-sm font-black text-primary border border-primary/20">3</div>
-                <p className="text-muted-foreground font-medium pt-1.5 leading-relaxed">
-                  Ensure you have a stable internet connection. In case of unexpected power or network failure, your progress is saved every minute automatically.
-                </p>
-             </div>
+            <div className="flex gap-6">
+              <div className="flex-shrink-0 size-10 rounded-2xl bg-muted flex items-center justify-center text-sm font-black text-primary border border-primary/20">
+                2
+              </div>
+              <p className="text-muted-foreground font-medium pt-1.5 leading-relaxed">
+                Switching tabs, minimizing the browser window, or attempting to
+                use external resources will be recorded by AI proctoring and may
+                lead to immediate disqualification.
+              </p>
+            </div>
 
-             <div className="flex gap-6">
-                <div className="flex-shrink-0 size-10 rounded-2xl bg-muted flex items-center justify-center text-sm font-black text-primary border border-primary/20">4</div>
-                <p className="text-muted-foreground font-medium pt-1.5 leading-relaxed">
-                  All questions are multiple-choice. Use the navigation panel on the dashboard to jump between questions or flag them for later review.
-                </p>
-             </div>
+            <div className="flex gap-6">
+              <div className="flex-shrink-0 size-10 rounded-2xl bg-muted flex items-center justify-center text-sm font-black text-primary border border-primary/20">
+                3
+              </div>
+              <p className="text-muted-foreground font-medium pt-1.5 leading-relaxed">
+                Ensure you have a stable internet connection. In case of
+                unexpected power or network failure, your progress is saved
+                every minute automatically.
+              </p>
+            </div>
+
+            <div className="flex gap-6">
+              <div className="flex-shrink-0 size-10 rounded-2xl bg-muted flex items-center justify-center text-sm font-black text-primary border border-primary/20">
+                4
+              </div>
+              <p className="text-muted-foreground font-medium pt-1.5 leading-relaxed">
+                All questions are multiple-choice. Use the navigation panel on
+                the dashboard to jump between questions or flag them for later
+                review.
+              </p>
+            </div>
           </div>
 
           <div className="px-10 py-6 bg-primary/5 flex items-start gap-4 border-t border-border">
             <Info className="w-5 h-5 text-primary shrink-0 mt-0.5" />
             <p className="text-xs text-muted-foreground font-bold italic leading-relaxed opacity-70">
-              By starting the exam, you acknowledge that you have read and agree to comply with the institution's academic integrity policies and examination regulations.
+              By starting the exam, you acknowledge that you have read and agree
+              to comply with the institution's academic integrity policies and
+              examination regulations.
             </p>
           </div>
         </div>
 
         {/* Action Buttons */}
         <div className="flex flex-col items-center gap-8 pt-4">
-          <button 
+          <button
             onClick={handleStart}
             disabled={isStarting}
-            className="w-full md:w-auto min-w-[360px] h-20 bg-primary text-primary-foreground text-xl font-black rounded-3xl shadow-[0_20px_50px_rgba(var(--primary),0.3)] hover:bg-primary/90 hover:scale-[1.03] active:scale-95 transition-all flex items-center justify-center gap-4 group disabled:opacity-50 disabled:grayscale uppercase tracking-widest"
+            className="w-full md:w-auto min-w-[360px] h-20 bg-primary text-primary-foreground text-xl font-black rounded-3xl shadow-[0_20px_50px_rgba(var(--primary),0.3)] hover:bg-primary/90 hover:scale-[1.03] active:scale-95 transition-all flex items-center justify-center gap-4 group disabled:opacity-50 disabled:grayscale uppercase tracking-widest px-8"
           >
             {isStarting ? (
               <>
@@ -151,21 +186,15 @@ export function ExamOverview() {
               </>
             )}
           </button>
-          
-          <Link 
-            to="/" 
+
+          <Link
+            to="/"
             className="text-muted-foreground font-black hover:text-primary transition-colors uppercase tracking-[0.2em] text-xs border-b border-transparent hover:border-primary/30 pb-1"
           >
             Cancel and Return to Dashboard
           </Link>
         </div>
 
-        {/* System Info */}
-        <div className="pt-12 border-t border-border flex flex-col items-center opacity-30">
-           <p className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground">
-             © 2024 Secure CBT Assessment Engine • Official Institutional Portal • V4.2
-           </p>
-        </div>
       </div>
     </DashboardLayout>
   );

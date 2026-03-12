@@ -12,6 +12,10 @@ export function useAntiCheat({ enabled, onViolation }: AntiCheatOptions) {
     }
   }, [onViolation]);
 
+  const handleBlur = useCallback(() => {
+    onViolation('tab_switch', 'Window lost focus');
+  }, [onViolation]);
+
   const handleFullscreenChange = useCallback(() => {
     if (!document.fullscreenElement) {
       onViolation('exit_fullscreen', 'User exited fullscreen mode');
@@ -23,9 +27,13 @@ export function useAntiCheat({ enabled, onViolation }: AntiCheatOptions) {
   }, []);
 
   const blockKeys = useCallback((e: KeyboardEvent) => {
-    // Block Ctrl+C, Ctrl+V, Ctrl+U, F12, Alt+Tab (Alt+Tab is hard to block but we can detect blur)
+    // Block Ctrl+C, Ctrl+V, Ctrl+U, F12, Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+Shift+C, Ctrl+S
+    const isControlOrMeta = e.ctrlKey || e.metaKey;
+    const isShift = e.shiftKey;
+
     if (
-      (e.ctrlKey && (e.key === 'c' || e.key === 'v' || e.key === 'u' || e.key === 's')) ||
+      (isControlOrMeta && (e.key === 'c' || e.key === 'v' || e.key === 'u' || e.key === 's')) ||
+      (isControlOrMeta && isShift && (e.key === 'I' || e.key === 'J' || e.key === 'C')) ||
       e.key === 'F12'
     ) {
       e.preventDefault();
@@ -36,8 +44,9 @@ export function useAntiCheat({ enabled, onViolation }: AntiCheatOptions) {
   useEffect(() => {
     if (!enabled) return;
 
-    // Visibility
+    // Visibility & Blur
     document.addEventListener('visibilitychange', handleVisibilityChange);
+    window.addEventListener('blur', handleBlur);
     
     // Fullscreen
     document.addEventListener('fullscreenchange', handleFullscreenChange);
@@ -50,13 +59,14 @@ export function useAntiCheat({ enabled, onViolation }: AntiCheatOptions) {
 
     return () => {
       document.removeEventListener('visibilitychange', handleVisibilityChange);
+      window.removeEventListener('blur', handleBlur);
       document.removeEventListener('fullscreenchange', handleFullscreenChange);
       document.removeEventListener('contextmenu', blockEvents);
       document.removeEventListener('copy', blockEvents);
       document.removeEventListener('paste', blockEvents);
       document.removeEventListener('keydown', blockKeys);
     };
-  }, [enabled, handleVisibilityChange, handleFullscreenChange, blockEvents, blockKeys]);
+  }, [enabled, handleVisibilityChange, handleBlur, handleFullscreenChange, blockEvents, blockKeys]);
 
   const requestFullscreen = useCallback(async () => {
     try {

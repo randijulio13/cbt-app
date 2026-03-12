@@ -12,28 +12,17 @@ import {
   CameraOff, 
   BookOpen 
 } from "lucide-react";
-import { 
-  AlertDialog,
-  AlertDialogContent,
-  AlertDialogHeader,
-  AlertDialogFooter,
-  AlertDialogTitle,
-  AlertDialogDescription,
-  AlertDialogAction,
-} from "../../components/ui/alert-dialog";
+import { useAlertStore } from "../../hooks/useAlertStore";
 
 export function TokenEntry() {
   const [token, setToken] = useState("");
-  const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  const [showErrorDialog, setShowErrorDialog] = useState(false);
+  const { showAlert } = useAlertStore();
   const navigate = useNavigate();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setError("");
     setLoading(true);
-
     try {
       const response = await api.post("/exams/token/validate", { token });
 
@@ -45,8 +34,12 @@ export function TokenEntry() {
       });
     } catch (err: any) {
       const message = err.response?.data?.message || "Invalid token. Please try again.";
-      setError(message);
-      setShowErrorDialog(true);
+      showAlert({
+        title: "Access Denied",
+        description: message,
+        type: "error",
+        actionLabel: "TRY AGAIN",
+      });
     } finally {
       setLoading(false);
     }
@@ -63,27 +56,6 @@ export function TokenEntry() {
         ]}
       />
 
-      <AlertDialog open={showErrorDialog} onOpenChange={setShowErrorDialog}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <div className="bg-destructive/10 w-16 h-16 rounded-2xl flex items-center justify-center text-destructive mb-4 mx-auto sm:mx-0">
-               <Shield className="w-8 h-8" />
-            </div>
-            <AlertDialogTitle className="text-destructive">Access Denied</AlertDialogTitle>
-            <AlertDialogDescription>
-              {error}
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogAction 
-              onClick={() => setShowErrorDialog(false)}
-              className="bg-destructive hover:bg-destructive/90 shadow-destructive/20"
-            >
-              TRY AGAIN
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
 
       <div className="max-w-4xl mx-auto w-full space-y-8">
         {/* Token Input Card */}

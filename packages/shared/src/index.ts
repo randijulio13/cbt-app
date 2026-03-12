@@ -19,6 +19,7 @@ export interface Exam {
   defaultCorrectScore: number;
   defaultWrongScore: number;
   defaultUnansweredScore: number;
+  questions?: Question[];
 }
 
 export interface Option {
@@ -55,10 +56,48 @@ export interface ExamSession {
   exam: Exam;
   startTime: Date;
   endTime: Date;
-  shuffledQuestions: string[];
-  shuffledOptions: Record<string, string[]>;
+  seed: number;
+  shuffledQuestions?: string[];
+  shuffledOptions?: Record<string, string[]>;
   status: 'in_progress' | 'completed' | 'timed_out';
   responses: ExamResponse[];
+  createdAt: string;
+}
+
+/**
+ * Seeded PRNG using Mulberry32 algorithm.
+ */
+export function createPRNG(seed: number) {
+  return function () {
+    let t = (seed += 0x6d2b79f5);
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/**
+ * Deterministically shuffles an array based on a seed.
+ * The array is sorted by a key (default 'id') first to ensure consistency.
+ */
+export function seededShuffle<T>(
+  array: T[],
+  seed: number,
+  sortKey: keyof T = 'id' as keyof T
+): T[] {
+  const prng = createPRNG(seed);
+  // Sort first to ensure the base array is always in the same order
+  const shuffled = [...array].sort((a, b) => {
+    const valA = String(a[sortKey]);
+    const valB = String(b[sortKey]);
+    return valA.localeCompare(valB);
+  });
+
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(prng() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
 }
 
 export interface ExamLog {
